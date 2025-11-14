@@ -1,5 +1,14 @@
+import {
+    inputCompanyName,
+    inputContractType,
+    inputDescription,
+    inputId,
+    inputJobTitle,
+    projectsContainer,
+    skillsContainer
+} from "./main.js";
+
 // Step 1: Create the displayJobs function
-// TODO: Implement the displayJobs function
 function displayJobs(jobs) {
     const listingsContainer = document.getElementById('listings-container');
     listingsContainer.innerHTML = '';
@@ -18,7 +27,7 @@ function displayJobs(jobs) {
             <div>
                 <strong>Projects:</strong>
                 <ul>
-                    ${job.projects.map(p => `<li><strong>${p.name}</strong> (${p.duration}): ${p.definition}</li>`).join('')}
+                    ${job.projects?.map(p => `<li><strong>${p.name}</strong> (${p.duration}): ${p.definition}</li>`).join('')}
                 </ul>
             </div>
             <div class="actions">
@@ -26,78 +35,104 @@ function displayJobs(jobs) {
                 <button class="delete-btn">Delete</button>
             </div>
         `;
+
         // Append the new element to the container
+        listingsContainer.appendChild(jobElement);
     });
 }
 
 // Step 2: Create the clearForm function
-// TODO: Implement the clearForm function
 function clearForm() {
     // Clear all the input fields in the form
+    inputId.value = '';
+    inputCompanyName.value = '';
+    inputJobTitle.value = '';
+    inputContractType.value = '';
+    inputDescription.value = '';
+    skillsContainer.innerHTML = '';
+    projectsContainer.innerHTML = '';
 }
 
 // Step 3: Create the populateForm function
-// TODO: Implement the populateForm function
+
 function populateForm(job) {
     // Populate the form fields with the data from the job object
+    inputId.value = job.id;
+    inputCompanyName.value = job.companyName;
+    inputJobTitle.value = job.jobTitle;
+    inputContractType.value = job.contractType;
+    inputDescription.value = job.description;
+
+    setSkills(job.skills ?? []);
+    setProjects(job.projects ?? []);
 }
 
 // Step 4: Create the addSkillInput function
-// TODO: Implement the addSkillInput function
 function addSkillInput() {
-    const skillsContainer = document.getElementById('skills-container');
+    // Append the new skill item to the skills container
+    skillsContainer.appendChild(renderSkill());
+}
+
+function renderSkill(value = '') {
     const skillItem = document.createElement('div');
     skillItem.classList.add('skill-item');
     skillItem.innerHTML = `
-        <input type="text" class="skill" placeholder="Enter a skill">
+        <input type="text" class="skill" value="${value}" placeholder="Enter a skill">
         <button type="button" class="btn-delete-skill">Remove</button>
     `;
-    // Append the new skill item to the skills container
+
+    return skillItem;
 }
 
 // Step 5: Create the addProjectBlock function
-// TODO: Implement the addProjectBlock function
 function addProjectBlock() {
-    const projectsContainer = document.getElementById('projects-container');
+    // Append the new project block to the projects container
+    projectsContainer.appendChild(renderProject());
+}
+
+function renderProject(project = null) {
     const projectBlock = document.createElement('div');
     projectBlock.classList.add('project-block');
     projectBlock.innerHTML = `
         <div class="form-group">
-            <input type="text" class="project-name" placeholder="Project Name">
+            <input type="text" class="project-name" placeholder="Project Name" value="${project?.name || ''}">
         </div>
         <div class="form-group">
-            <input type="text" class="project-duration" placeholder="Project Duration">
+            <input type="text" class="project-duration" placeholder="Project Duration" value="${project?.duration || ''}">
         </div>
         <div class="form-group">
-            <textarea class="project-definition" placeholder="Project Definition"></textarea>
+            <textarea class="project-definition" placeholder="Project Definition">${project?.definition || ''}</textarea>
         </div>
         <button type="button" class="btn-delete-project">Remove Project</button>
     `;
-    // Append the new project block to the projects container
+
+    return  projectBlock;
 }
 
 // Step 6: Create the getSkills and getProjects functions
-// TODO: Implement the getSkills function
 function getSkills() {
-    // Get all skill inputs and return an array of their values
+   return Array.from(skillsContainer.children).map(skillItem => skillItem.querySelector('.skill').value);
 }
 
-// TODO: Implement the getProjects function
 function getProjects() {
-    // Get all project blocks and return an array of project objects
+    return Array.from(projectsContainer.children).map((div) => {
+        return {
+            name: div.querySelector('.project-name').value,
+            duration: div.querySelector('.project-duration').value,
+            definition: div.querySelector('.project-definition').value
+        };
+    })
 }
 
 // Step 7: Create the setSkills and setProjects functions
-// TODO: Implement the setSkills function
 function setSkills(skills) {
-    // Clear the skills container
-    // If there are skills, loop through them and create the skill items
+    skillsContainer.innerHTML = "";
+    skillsContainer.append(...skills.map(renderSkill));
 }
 
-// TODO: Implement the setProjects function
 function setProjects(projects) {
-    // Clear the projects container
-    // If there are projects, loop through them and create the project blocks
+    projectsContainer.innerHTML = "";
+    projectsContainer.append(...projects.map(renderProject));
 }
 
 export { displayJobs, clearForm, populateForm, addSkillInput, addProjectBlock, getSkills, getProjects, setSkills, setProjects };

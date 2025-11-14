@@ -7,7 +7,7 @@
     - Event delegation is used on the `listings-container` to handle clicks on the edit and delete buttons efficiently.
 */
 
-import { getJobs, getJob, addJob, updateJob, deleteJob as deleteJobFromStore } from './store.js';
+import { jobs ,getJobs, getJob, addJob, updateJob, deleteJob as deleteJobFromStore } from './store.js';
 import { displayJobs, clearForm, populateForm, addSkillInput, addProjectBlock, getSkills, getProjects } from './ui.js';
 import { validateForm } from './validation.js';
 
@@ -25,9 +25,11 @@ export const inputCompanyName = document.getElementById('company-name');
 export const inputJobTitle = document.getElementById('job-title');
 export const inputContractType = document.getElementById('contract-type');
 export const inputDescription = document.getElementById('description');
+export const skillsContainer = document.getElementById('skills-container');
+export const projectsContainer = document.getElementById('projects-container');
 
 function loadJobs() {
-    const jobs = getJobs();
+    jobs.push(...getJobs());
     displayJobs(jobs);
 }
 

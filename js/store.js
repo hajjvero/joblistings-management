@@ -3,11 +3,7 @@ export const jobs = [];
 // Step 1: Create the getJobs function
 function getJobs() {
     const savedJobs = localStorage.getItem("jobs");
-    if (savedJobs)
-    {
-        jobs.push(...JSON.parse(savedJobs));
-    }
-    return jobs;
+    return savedJobs ? JSON.parse(savedJobs) : [];
 }
 
 // Step 2: Create the getJob function
@@ -17,9 +13,6 @@ function getJob(id) {
 
 // Step 3: Create the addJob function
 function addJob(job) {
-    // Get all jobs
-    // Add the new job to the array
-    // Save the updated array to localStorage
     jobs.push(job);
 
     saveJobs();

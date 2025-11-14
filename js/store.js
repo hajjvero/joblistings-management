@@ -1,38 +1,48 @@
+export const jobs = [];
+
 // Step 1: Create the getJobs function
 function getJobs() {
     const savedJobs = localStorage.getItem("jobs");
-    return savedJobs  ? JSON.parse(savedJobs) : [];
+    if (savedJobs)
+    {
+        jobs.push(...JSON.parse(savedJobs));
+    }
+    return jobs;
 }
 
 // Step 2: Create the getJob function
-// TODO: Implement the getJob function
 function getJob(id) {
-    // Get all jobs
-    // Find the job with the matching id and return it
+    return jobs.find((job) => job.id == id)
 }
 
 // Step 3: Create the addJob function
-// TODO: Implement the addJob function
 function addJob(job) {
     // Get all jobs
     // Add the new job to the array
     // Save the updated array to localStorage
+    jobs.push(job);
+
+    saveJobs();
 }
 
 // Step 4: Create the updateJob function
-// TODO: Implement the updateJob function
 function updateJob(updatedJob) {
-    // Get all jobs
-    // Map through the jobs and replace the one with the matching id
-    // Save the updated array to localStorage
+    const indexOfJob = jobs.findIndex((job) => job.id === updatedJob.id);
+    if (indexOfJob !== -1) {
+        jobs[indexOfJob] = updatedJob;
+        saveJobs();
+    }
 }
 
 // Step 5: Create the deleteJob function
-// TODO: Implement the deleteJob function
 function deleteJob(id) {
-    // Get all jobs
-    // Filter out the job with the matching id
-    // Save the updated array to localStorage
+    jobs.splice(jobs.findIndex((job) => job.id === id), 1);
+    saveJobs();
 }
 
-export { getJobs, getJob, addJob, updateJob, deleteJob };
+// Step  6: Create the saveJobs function
+function saveJobs() {
+    localStorage.setItem("jobs", JSON.stringify(jobs));
+}
+
+export { getJobs, getJob, addJob, updateJob, deleteJob, saveJobs };
